@@ -1,0 +1,12 @@
+# GraphiC++ backend — Flask app (app.py)
+# Pinned from actual imports: flask, dotenv, requests. Nothing else used server-side.
+# (Compiler execution is client-side via js-dos/wdosbox — no python compile deps.)
+
+flask==3.1.3
+python-dotenv==1.2.2
+requests==2.34.2
+
+# --- Recommended, not currently required ---
+# app.run(host='0.0.0.0', debug=False) is dev-server only. For real deployment
+# behind a real WSGI server, add:
+# gunicorn==26.0.0

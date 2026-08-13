@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GraphiC++ Online Compiler &#8212; Run C Graphics in Browser</title>
+  <meta name="description" content="Run GraphiC++ programs online in your browser with zero setup. A modern Turbo C alternative compiler for learning BGI graphics.">
+  <meta name="keywords" content="GraphiC++, GraphiC++ online compiler, C graphics programming, online compiler, Turbo C alternative, BGI graphics">
+  <meta name="robots" content="index, follow">
+  <meta name="google-adsense-account" content="ca-pub-6918638598461716">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://graphics-h-compiler.vercel.app/">
+  <meta property="og:title" content="graphics.h Online Compiler">
+  <meta property="og:description" content="Run graphics.h programs online in your browser with zero setup.">
+  <meta property="og:image" content="https://graphics-h-compiler.vercel.app/static/og-image.png">
+  <meta property="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://graphics-h-compiler.vercel.app/">
+  <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --p:#7600bc;--pm:#8a00c2;--pl:#a020d8;--ps:#f3e8ff;--pf:#faf5ff;
+      --bg:#f7f7f7;--w:#ffffff;--s2:#f0f0f6;
+      --t:#1a1a2e;--t2:#4a4a6a;--t3:#8a8aaa;
+      --b:#e4e4f0;--ease:.2s ease;
+      --sh:0 4px 20px rgba(118,0,188,.08);--shm:0 8px 36px rgba(118,0,188,.14);
+
+      /* Site design tokens — purple + off-white, matching the splash palette. Scoped to #main. */
+      --ab-purple:#7600bc;--ab-purple-light:#a020d8;
+      --ab-ink:#1a1a2e;--ab-gray:#4a4a6a;--ab-gray-soft:#8a8aaa;--ab-white:#ffffff;
+      --ab-bg:#f7f7f7;--ab-bg-soft:#f3e8ff;--ab-border:#e4e4f0;
+      --ab-shadow-sm:0 4px 20px rgba(118,0,188,.08);
+      --ab-shadow-md:0 10px 30px rgba(118,0,188,.14);
+      --ab-shadow-lg:0 15px 40px rgba(118,0,188,.2);
+      --ab-radius:15px;
+      --ab-grad:linear-gradient(135deg,var(--ab-purple),var(--ab-purple-light));
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:"Inter",sans-serif;background:var(--bg);color:var(--t);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+    /* ============ SPLASH (untouched — do not restyle) ============ */
+    #splash{position:fixed;inset:0;z-index:1000;background:var(--w);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease,transform .9s cubic-bezier(.85,0,.15,1)}
+    #splash.exit{opacity:0;transform:translateY(-100%);pointer-events:none}
+    #shutter{position:fixed;inset:0;z-index:999;display:flex;pointer-events:none}
+    .sb{flex:1;height:100%;background:linear-gradient(160deg,var(--p),var(--pl));transform:translateY(0);transition:transform .85s cubic-bezier(.85,0,.15,1)}
+    #shutter.open .sb{transform:translateY(-100%)}
+    .ncard{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1001;display:flex;flex-direction:column;align-items:center;padding:1.5rem 2.6rem 1.3rem;border:2px solid rgba(255,255,255,.65);border-radius:22px;background:rgba(255,255,255,.06);backdrop-filter:blur(2px);transition:opacity .45s ease;opacity:1}
+    #shutter.open .ncard{opacity:0}
+    .ncname-svg{width:300px;height:96px;display:block;overflow:visible}
+    .ncname-svg text{font-family:"Caveat",cursive;font-weight:700;font-size:68px;fill:#fff;stroke:#fff;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round;paint-order:stroke fill}
+    .ncname-glow{filter:drop-shadow(0 3px 5px rgba(0,0,0,.22))}
+    .ncmade{font-family:"Inter",sans-serif;font-weight:800;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.82);margin-top:.6rem}
+    .sico{width:72px;height:72px;background:linear-gradient(135deg,var(--p),var(--pl));border-radius:20px;display:flex;align-items:center;justify-content:center;margin-bottom:28px;animation:spi 2s ease infinite;box-shadow:0 8px 32px rgba(118,0,188,.3)}
+    .sico svg{width:36px;height:36px;color:#fff;stroke-width:2}
+    @keyframes spi{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+    .stitle{font-size:2.8rem;font-weight:800;letter-spacing:.16em;display:flex;gap:1px;overflow:hidden;margin-bottom:16px;color:var(--p)}
+    .stitle span{display:inline-block;transform:translateY(110%);animation:slu .55s cubic-bezier(.4,0,.2,1) forwards;animation-delay:calc(var(--i)*.065s)}
+    @keyframes slu{to{transform:translateY(0)}}
+    .ssub{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--t3);margin-bottom:28px}
+    .sbar{width:160px;height:2px;background:var(--b);border-radius:2px;overflow:hidden}
+    .sbar::after{content:"";display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--p),var(--pl));transform:translateX(-100%);animation:slb 2s ease infinite}
+    @keyframes slb{0%{transform:translateX(-100%)}50%{transform:translateX(0)}100%{transform:translateX(100%)}}
+
+    /* ============ MAIN (AnswerBooks design system, scoped) ============ */
+    #main{opacity:0;transition:opacity .5s ease}
+    #main.show{opacity:1}
+    #main{font-family:'General Sans',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ab-ink);line-height:1.6}
+    #main h1,#main h2,#main h3,#main .logo-word{font-family:'Clash Display','General Sans',sans-serif}
+    #main a{text-decoration:none;color:inherit}
+    #main button{font-family:inherit;cursor:pointer}
+    #main .eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.75rem;font-weight:600;color:var(--ab-ink);margin-bottom:10px}
+
+    /* NAV */
+    #site-nav{position:fixed;top:15px;left:0;width:100%;padding:0 20px;z-index:1000}
+    #main .nav-container{display:flex;justify-content:space-between;align-items:center;gap:20px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:50px;padding:10px 12px 10px 16px;max-width:1200px;margin:0 auto;border:1px solid var(--ab-border);box-shadow:var(--ab-shadow-sm);position:relative}
+    #main .logo{display:flex;align-items:center;gap:10px}
+    #main .logo-mark{width:34px;height:34px;border-radius:9px;background:var(--ab-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;flex-shrink:0;font-family:"JetBrains Mono",monospace}
+    #main .logo-word{color:var(--ab-ink);font-weight:500;font-size:1rem}
+    #main .logo-word b{font-weight:700}
+    #main .nav-links{display:flex;gap:26px}
+    #main .nav-links a{color:var(--ab-gray);font-size:.8rem;text-transform:uppercase;letter-spacing:1px;font-weight:500;position:relative}
+    #main .nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:1px;background:var(--ab-purple);transition:width .3s ease}
+    #main .nav-links a:hover{color:var(--ab-purple)}
+    #main .nav-links a:hover::after{width:100%}
+    #main .nav-cta{background:var(--ab-grad);color:#fff;padding:10px 20px;border-radius:50px;font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;transition:transform .25s ease;box-shadow:0 2px 10px rgba(118,0,188,.28)}
+    #main .nav-cta:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(118,0,188,.36)}
+    #main .menu-toggle{display:none;background:none;border:none;color:var(--ab-ink);font-size:20px}
+
+    /* HERO */
+    #main .hero{position:relative;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:140px 8% 80px;background:linear-gradient(155deg,var(--ab-bg-soft) 0%,#fff 50%,var(--ab-bg) 100%);overflow:hidden}
+    #main .hero-inner{position:relative;max-width:720px;z-index:2;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+    #main .hero-title{font-size:4rem;line-height:1.05;font-weight:700;color:var(--ab-ink);margin-bottom:24px;letter-spacing:-.5px}
+    #main .grad-text{background:var(--ab-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-family:"JetBrains Mono",monospace}
+    #main .hero-sub{font-size:1.15rem;color:var(--ab-gray);max-width:560px;margin-bottom:36px}
+    #main .hero-actions{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
+    #main .btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--ab-grad);color:#fff;padding:16px 30px;border-radius:50px;font-weight:600;text-transform:uppercase;font-size:.85rem;letter-spacing:1px;border:none;transition:all .3s ease;box-shadow:0 2px 14px rgba(118,0,188,.28)}
+    #main .btn-primary:hover{transform:translateY(-3px);box-shadow:var(--ab-shadow-md)}
+    #main .btn-ghost{font-weight:600;font-size:.85rem;color:var(--ab-ink);text-transform:uppercase;letter-spacing:1px;border-bottom:2px solid var(--ab-purple);padding-bottom:3px;transition:opacity .2s}
+    #main .btn-ghost:hover{opacity:.6}
+    #main .hero-flags{display:flex;justify-content:center;gap:1.8rem;flex-wrap:wrap;margin-top:30px}
+    #main .hero-flags span{font-size:.8rem;font-weight:500;color:var(--ab-gray);display:flex;align-items:center;gap:5px}
+    #main .hero-flags span::before{content:"\2713";color:var(--ab-purple);font-weight:700;font-size:.88rem}
+
+    /* WHY / FEATURE CARDS */
+    #main .why{padding:110px 8% 90px;max-width:1300px;margin:0 auto}
+    #main .section-head{text-align:center;max-width:700px;margin:0 auto 50px}
+    #main .section-head .eyebrow{display:flex;justify-content:center}
+    #main .section-head h2{font-size:2.2rem;color:var(--ab-ink);margin-bottom:14px}
+    #main .why-desc{font-size:.98rem;line-height:1.8;color:var(--ab-gray)}
+    #main .accent{background:var(--ab-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+    #main .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+    #main .abk-card{--border-radius:15px;--bg-color:#fff;position:relative;background:var(--bg-color);border-radius:var(--border-radius);overflow:hidden;box-shadow:var(--ab-shadow-md);transition:all .35s cubic-bezier(.175,.885,.32,1.275);isolation:isolate;z-index:1}
+    #main .abk-card:hover{transform:translateY(-8px);box-shadow:var(--ab-shadow-lg)}
+    #main .abk-card::before,#main .abk-card::after{content:'';position:absolute}
+    #main .abk-card::before{width:200%;height:200%;inset:-50%;z-index:-2;background-image:conic-gradient(var(--ab-purple) 0deg,transparent 60deg,transparent 180deg,var(--ab-purple-light) 180deg,transparent 240deg);animation:abkSpin 5s linear infinite}
+    #main .abk-card:hover::before{animation-play-state:paused}
+    @keyframes abkSpin{to{transform:rotate(-360deg)}}
+    #main .abk-card::after{inset:3px;background:var(--bg-color);border-radius:calc(var(--border-radius) - 3px);z-index:-1}
+    #main .abk-card-body{padding:26px 24px 22px;position:relative}
+    #main .abk-icon{width:50px;height:50px;border-radius:12px;background:rgba(118,0,188,.08);color:var(--ab-purple);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:18px;transition:all .3s ease}
+    #main .abk-card:hover .abk-icon{background:var(--ab-grad);color:#fff}
+    #main .abk-card h3{font-size:1.25rem;color:var(--ab-ink);margin-bottom:8px;line-height:1.3}
+    #main .abk-card p{font-size:.9rem;color:var(--ab-gray)}
+    #main .abk-card code{background:rgba(118,0,188,.08);color:var(--ab-purple);padding:1px 6px;border-radius:4px;font-family:"JetBrains Mono",monospace;font-size:.85em}
+
+    /* FOOTER */
+    #main .site-footer{background:#fff;border-top:1px solid var(--ab-border);color:var(--ab-gray);padding:60px 8% 40px;text-align:center}
+    #main .site-footer .logo-word{display:block;margin-bottom:12px;font-size:1.2rem;color:var(--ab-ink)}
+    #main .footer-inner > p{max-width:480px;margin:0 auto 24px;font-size:.85rem;line-height:1.6}
+    #main .footer-links{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+    #main .footer-links a{color:var(--ab-gray);font-size:.82rem;display:inline-flex;align-items:center;gap:6px;transition:color .2s ease}
+    #main .footer-links a:hover{color:var(--ab-purple)}
+    #main .footer-meta{font-size:.72rem;color:var(--ab-gray-soft);font-family:"JetBrains Mono",monospace}
+
+    /* focus visibility */
+    #main a:focus-visible,#main button:focus-visible{outline:2px solid var(--ab-purple);outline-offset:3px}
+
+    /* ============ RESPONSIVE (mirrors media.css breakpoints) ============ */
+    @media(max-width:991px){
+      #main .nav-links{display:none}
+      #main .menu-toggle{display:block}
+      #main .nav-cta{display:none}
+      #main .nav-container.open .nav-links{display:flex;flex-direction:column;position:absolute;top:60px;left:0;width:100%;background:#fff;border:1px solid var(--ab-border);box-shadow:var(--ab-shadow-md);border-radius:20px;padding:20px;gap:16px}
+      #main .nav-container.open .nav-links a{color:var(--ab-ink)}
+    }
+    @media(max-width:767px){
+      #main .hero{padding:120px 6% 60px;min-height:auto}
+      #main .hero-title{font-size:2.6rem}
+      #main .hero-sub{font-size:1rem}
+      #main .why{padding:80px 6% 60px}
+    }
+    @media(max-width:500px){
+      #main .hero-title{font-size:2.1rem}
+      #main .hero-actions{flex-direction:column;align-items:flex-start;gap:16px}
+      #main .section-head h2{font-size:1.6rem}
+      #main .card-grid{grid-template-columns:1fr}
+      #main .logo-word{font-size:.85rem}
+    }
+    @media(min-width:320px) and (max-width:991px){ body{overflow-x:hidden} }
+  </style>
+</head>
+<body>
+<div id="shutter">
+  <div class="sb" style="transition-delay:.00s"></div>
+  <div class="sb" style="transition-delay:.07s"></div>
+  <div class="sb" style="transition-delay:.14s"></div>
+  <div class="sb" style="transition-delay:.21s"></div>
+  <div class="sb" style="transition-delay:.28s"></div>
+  <div class="ncard">
+    <svg class="ncname-svg ncname-glow" viewBox="0 0 300 96" xmlns="http://www.w3.org/2000/svg">
+      <text x="50%" y="68" text-anchor="middle">Yusuf</text>
+    </svg>
+    <span class="ncmade">Made By</span>
+  </div>
+</div>
+<div id="splash">
+  <div class="sico">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+    </svg>
+  </div>
+  <div class="stitle">
+  <span style="--i:1">G</span><span style="--i:2">r</span><span style="--i:3">a</span>
+  <span style="--i:4">p</span><span style="--i:5">h</span><span style="--i:6">i</span>
+  <span style="--i:7">C</span><span style="--i:8">+</span><span style="--i:9">+</span>
+</div>
+  <p class="ssub">Online Compiler &mdash; Initializing</p>
+  <div class="sbar"></div>
+</div>
+
+<div id="main">
+  <nav id="site-nav">
+    <div class="nav-container">
+      <a href="/" class="logo" aria-label="graphics.h home">
+        <span class="logo-mark">&lt;/&gt;</span>
+        <span class="logo-word">GraphiC++<span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="/">Home</a>
+        <a href="#why-section">Why GraphiC++</a>
+      </div>
+
+      <a href="/compiler" class="nav-cta">Open Compiler</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <h1 class="hero-title"><span class="grad-text">GraphiC++</span></h1>
+      <p class="eyebrow">Works Directly in Your Browser</p>
+      <h1 class="hero-title">Run <span class="grad-text">graphics.h</span> Anywhere</h1>
+      <p class="hero-sub">A modern graphics.h online compiler &mdash; run your programs instantly in the browser with no installation headaches.</p>
+      <div class="hero-actions">
+        <a href="/compiler" class="btn-primary"><span>Online Compiler</span><i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#why-section" class="btn-ghost">See what's inside</a>
+      </div>
+      <div class="hero-flags">
+        <span>Zero Setup</span>
+        <span>Instant Results</span>
+        <span>No Installation</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="why" id="why-section">
+    <div class="section-head">
+      <p class="eyebrow">Why GraphiC++?</p>
+      <h2>The Modern Way to Learn C Graphics</h2>
+      <p class="why-desc">The <strong class="accent">graphics.h</strong> header is part of the legacy Borland Graphics Interface (BGI). Students traditionally needed outdated 1990s software like Turbo C++ and DOSBox. This compiler removes that barrier entirely.</p>
+    </div>
+
+    <div class="card-grid">
+      <div class="abk-card">
+        <div class="abk-card-body">
+          <div class="abk-icon"><i class="fa-solid fa-display"></i></div>
+          <h3>Run in Your Browser</h3>
+          <p>Write code and execute instantly. Functions like <code>initgraph()</code> and <code>circle()</code> work seamlessly.</p>
+        </div>
+      </div>
+      <div class="abk-card">
+        <div class="abk-card-body">
+          <div class="abk-icon"><i class="fa-solid fa-bolt"></i></div>
+          <h3>Zero Setup Required</h3>
+          <p>Skip the 90s software setup. No DOSBox configuration, no missing BGI settings. Simply code online.</p>
+        </div>
+      </div>
+      <div class="abk-card">
+        <div class="abk-card-body">
+          <div class="abk-icon"><i class="fa-solid fa-microchip"></i></div>
+          <h3>WebAssembly Powered</h3>
+          <p>Runs a real C compiler in your browser via WebAssembly. Accurate output with no account required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="logo-word">GraphiC++</span>
+      <p>A modern compiler for graphics.h programs. Run code instantly in your browser.</p>
+      <div class="footer-links">
+        <a href="/compiler"><i class="fa-solid fa-terminal"></i> Online Compiler</a>
+        <a href="/docs/what-is-graphic++"><i class="fa-solid fa-rocket"></i> Getting Started</a>
+        <a href="/docs"><i class="fa-solid fa-book-open"></i> Documentation</a>
+      </div>
+      <span class="footer-meta">&copy; 2026 GraphiC++ Online Compiler. Free to use. &middot; v4.0</span>
+    </div>
+  </footer>
+</div>
+
+<script src="/static/analytics.js" async></script>
+<script>
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    document.getElementById('splash').classList.add('exit');
+    setTimeout(function(){
+      document.getElementById('shutter').classList.add('open');
+      document.getElementById('main').classList.add('show');
+    },500);
+  },1200); // was 500 — splash stays up longer
+});
+
+var menuToggle=document.getElementById('menuToggle');
+var navContainer=document.querySelector('.nav-container');
+menuToggle.addEventListener('click',function(){
+  var open=navContainer.classList.toggle('open');
+  menuToggle.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';
+});
+document.querySelectorAll('#navLinks a').forEach(function(a){
+  a.addEventListener('click',function(){
+    navContainer.classList.remove('open');
+    menuToggle.innerHTML='<i class="fa-solid fa-bars"></i>';
+  });
+});
+
+(function(){var h=window.location.hash||'';if(!/(^|[&#])access_token=/.test(h))return;if(/^\/compiler(?:\.html)?\/?$/i.test(window.location.pathname||''))return;window.location.replace('/compiler.html'+(window.location.search||'')+h);})();
+</script>
+</body>
+</html>

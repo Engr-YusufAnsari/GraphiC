@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>graphics.h Online Compiler | Turbo C++ DOS Emulation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free graphics.h online compiler. Instantly run and test graphics.h code in your browser.">
+  <link rel="canonical" href="https://graphics-h-compiler.vercel.app/compiler">
+  <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="google-adsense-account" content="ca-pub-6918638598461716">
+  <script src="/static/analytics.js?v=5.0" defer></script>
+  <script src="/static/resource-loader.js?v=3.1"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script>
+    (function(){
+      try{
+        var s=localStorage.getItem('editor_settings');
+        var t='light';
+        if(s){var p=JSON.parse(s);t=p.uiTheme||'light';}
+        document.documentElement.setAttribute('data-theme',t);
+        var di=document.getElementById('theme-icon-dark');
+        var li=document.getElementById('theme-icon-light');
+        if(t==='dark'){if(di)di.style.display='block';if(li)li.style.display='none';}
+      }catch(e){}
+    })();
+  </script>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --p:#7600bc;--pm:#8a00c2;--pl:#a020d8;--ps:#f3e8ff;--pf:#faf5ff;
+      --bg:#f7f7f7;--surf:#ffffff;--s2:#f4f4fa;--s3:#eeeeF5;
+      --t:#1a1a2e;--t2:#4a4a6a;--t3:#8a8aaa;--t4:#b0b0c8;
+      --b:#e4e4f0;--b2:#d0d0e4;
+      --red:#c0392b;--green:#16a34a;--amber:#d97706;
+      --hh:56px;--ease:.15s ease;
+      --sh:0 1px 4px rgba(118,0,188,.06),0 2px 8px rgba(0,0,0,.04)
+    }
+    [data-theme="dark"]{
+      --p:#a855f7;--pm:#9333ea;--pl:#c084fc;--ps:#2d1b4e;--pf:#1e1030;
+      --bg:#0f0f1a;--surf:#1a1a2e;--s2:#1e1e32;--s3:#252540;
+      --t:#f7f7f7;--t2:#f7f7f7;--t3:#c0c0d8;--t4:#8080a0;
+      --b:#2e2e50;--b2:#3a3a60
+    }
+    html{height:100%;background:var(--bg)}
+    [data-theme="dark"] html{background:#0f0f1a}
+    body{font-family:"Inter",sans-serif;background:var(--bg);color:var(--t);height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased;font-size:14px;transition:background var(--ease),color var(--ease)}
+    *:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+    .hidden{display:none!important}
+
+    /* HEADER */
+    header{height:var(--hh);background:var(--surf);border-bottom:1px solid var(--b);position:sticky;top:0;z-index:100;flex-shrink:0;transition:background var(--ease),border-color var(--ease)}
+    .hc{height:100%;display:flex;align-items:center;padding:0 14px;gap:7px}
+    .hl2{display:flex;align-items:center;gap:6px}
+    .hr{display:flex;align-items:center;gap:5px;margin-left:auto}
+    .hm{flex:1;text-align:center;min-width:0}
+    .logo{font-size:.9rem;font-weight:700;color:var(--t);white-space:nowrap;user-select:none;text-decoration:none;display:inline-flex;align-items:center;gap:3px}
+    .logo-hl{background:linear-gradient(135deg,var(--p),var(--pl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+    /* PROGRESS */
+    #progress-bar{position:absolute;top:0;left:0;width:100%;height:3px;background:var(--b);overflow:hidden;z-index:200}
+    #progress-bar.hidden{display:none}
+    #progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--p),var(--pl));transition:width .35s ease}
+
+    /* BUTTONS */
+    .btn,.icon-btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;height:34px;border-radius:8px;font-size:.8rem;font-weight:600;border:1px solid var(--b);background:var(--s2);color:var(--t2);cursor:pointer;transition:all var(--ease);font-family:inherit;white-space:nowrap;gap:6px}
+    .btn{padding:0 11px}
+    .icon-btn,.theme-toggle{width:34px;padding:0}
+    .btn svg,.icon-btn svg,.theme-toggle svg{width:16px;height:16px;flex-shrink:0}
+    .btn:hover,.icon-btn:hover,.theme-toggle:hover{border-color:var(--b2);background:var(--s3);color:var(--t)}
+    .hr .icon-btn,.hr .theme-toggle{border-color:transparent;background:transparent;color:var(--t3)}
+    .hr .icon-btn:hover,.hr .theme-toggle:hover{background:var(--s3);border-color:var(--b);color:var(--t)}
+
+    .btn-primary{background:linear-gradient(135deg,var(--p),var(--pl));color:#fff;border-color:transparent;font-weight:700;box-shadow:0 2px 10px rgba(118,0,188,.22)}
+    .btn-primary:hover:not(:disabled){background:linear-gradient(135deg,var(--pm),var(--p));box-shadow:0 3px 14px rgba(118,0,188,.32);transform:translateY(-1px);color:#fff}
+    .btn-primary:disabled{opacity:.5;cursor:not-allowed}
+    .btn-home,.btn-success{background:var(--s2);color:var(--t);border-color:var(--b)}
+    .btn-home:hover,.btn-success:hover{border-color:var(--p);color:var(--p);background:var(--pf)}
+    .btn-secondary{background:var(--s2);border-color:var(--b);color:var(--t2)}
+    .btn-secondary:hover{border-color:var(--p);color:var(--p);background:var(--pf)}
+
+    .save-indicator{height:34px;border-radius:8px;border:1px solid var(--b);background:var(--s2);color:var(--t3);font-size:.77rem;font-weight:500;display:inline-flex;align-items:center;gap:6px;padding:0 10px;cursor:default;transition:all var(--ease)}
+    .save-indicator svg{width:13px;height:13px}
+    .save-indicator.saved{color:var(--green);border-color:rgba(22,163,74,.28)}
+
+    .demo-selector{position:relative;display:flex;align-items:center}
+    .demo-dropdown{height:34px;border-radius:8px;border:1px solid var(--b);background:var(--s2);color:var(--t2);font-family:inherit;font-size:.79rem;font-weight:500;cursor:pointer;outline:none;padding:0 30px 0 34px;appearance:none;min-width:132px;transition:border-color var(--ease)}
+    .demo-dropdown:hover,.demo-dropdown:focus{border-color:var(--p)}
+    .dd-il,.dd-ir{position:absolute;pointer-events:none;color:var(--t3)}
+    .dd-il{left:10px;width:14px;height:14px}
+    .dd-ir{right:9px;width:13px;height:13px}
+
+    /* WORKSPACE */
+    #workspace{display:flex;flex-direction:row;height:calc(100vh - var(--hh));width:100%;overflow:hidden;background:var(--bg)}
+
+    /* EDITOR */
+    #editor-wrapper{flex:0 0 55%;width:55%;display:flex;flex-direction:column;background:var(--surf);border-right:1px solid var(--b);overflow:hidden;transition:background var(--ease)}
+    .ph{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 16px;flex-shrink:0;background:var(--s2);border-bottom:1px solid var(--b);gap:10px;transition:background var(--ease)}
+    .file-tabs{display:flex;align-items:center;gap:2px;overflow-x:auto;flex:1;min-width:0}
+    .file-tab{display:flex;align-items:center;gap:6px;padding:0 14px;height:44px;font-size:.8rem;color:var(--t3);cursor:pointer;white-space:nowrap;border:none;background:transparent;font-family:inherit;border-bottom:2px solid transparent;transition:all var(--ease)}
+    .file-tab:hover{color:var(--t);background:var(--s3)}
+    .file-tab.active{color:var(--p);border-bottom-color:var(--p);background:var(--surf)}
+    .file-tab svg{width:13px;height:13px}
+    .pa{display:flex;align-items:center;gap:4px;flex-shrink:0}
+    .fc2{display:flex;align-items:center;gap:4px}
+    .pab{height:28px;border-radius:6px;border:1px solid var(--b);background:var(--surf);color:var(--t3);cursor:pointer;font-size:.74rem;font-weight:600;font-family:inherit;display:flex;align-items:center;justify-content:center;padding:0 9px;gap:4px;transition:all var(--ease)}
+    .pab svg{width:12px;height:12px}
+    .pab:hover{border-color:var(--p);color:var(--p);background:var(--pf)}
+    #font-size-display{font-size:.77rem;font-weight:600;color:var(--t2);min-width:21px;text-align:center}
+    .pil{font-size:.7rem;color:var(--t4)}
+    #editor-loading-overlay{position:absolute;inset:0;z-index:10;background:var(--surf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+    .els{width:24px;height:24px;border-radius:50%;border:2px solid var(--b);border-top-color:var(--p);animation:spin .7s linear infinite}
+    .elt{font-size:.82rem;color:var(--t3)}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    #editor-container{flex:1;overflow:hidden;position:relative}
+    #editor{width:100%;height:100%}
+    .editor-footer{height:24px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;flex-shrink:0;background:var(--s2);border-top:1px solid var(--b);font-size:.69rem;color:var(--t4);font-family:"JetBrains Mono",monospace;transition:background var(--ease)}
+
+    /* TERMINAL */
+    #terminal-wrapper{position:relative;flex:0 0 45%;width:45%;display:flex;flex-direction:column;background:var(--surf);border-left:1px solid var(--b);overflow:hidden;transition:background var(--ease)}
+    #editor-wrapper.fullscreen{position:fixed!important;inset:var(--hh) 0 0 0!important;z-index:80;width:100%!important}
+    #editor-wrapper.hidden{display:none!important}
+    .tcw{flex:1;overflow:hidden;position:relative;min-height:0}
+    .tcw iframe{width:100%;height:100%;border:none;display:block;background:#000}
+    .loading-overlay{position:absolute;inset:0;z-index:10;background:var(--surf);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:background var(--ease)}
+    .loading-overlay.active{display:flex}
+    .spinner{width:28px;height:28px;border-radius:50%;border:2px solid var(--b);border-top-color:var(--p);animation:spin .7s linear infinite}
+    .loading-text{font-size:.84rem;color:var(--t3)}
+    .loading-progress{width:140px;height:3px;background:var(--b);border-radius:2px;overflow:hidden}
+    .loading-progress-bar{height:100%;background:linear-gradient(90deg,var(--p),var(--pl));border-radius:2px;transition:width .3s ease;width:0%}
+    .indeterminate .loading-progress-bar{width:40%!important;animation:indet 1.4s ease infinite}
+    @keyframes indet{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+    .keyboard-blocker{position:absolute;inset:0;z-index:5;display:none;cursor:not-allowed}
+    .keyboard-blocker.active{display:block}
+
+    /* OUTPUT PANEL */
+    #output-panel{display:none;flex-direction:column;flex-shrink:0;background:var(--surf);border-top:1px solid var(--b);max-height:210px}
+    #output-panel.visible{display:flex}
+    #output-panel.visible.expanded{max-height:390px}
+    .oh{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:42px;flex-shrink:0;background:var(--s2);border-bottom:1px solid var(--b)}
+    .ot{display:flex;align-items:center;gap:5px;font-size:.77rem;font-weight:600;color:var(--red)}
+    .ot svg{width:13px;height:13px}
+    .oa{display:flex;align-items:center;gap:4px}
+    .fix-with-ai-btn{height:26px;padding:0 9px;border-radius:6px;border:1px solid var(--b);background:var(--surf);color:var(--t2);cursor:pointer;font-size:.74rem;font-weight:600;font-family:inherit;display:flex;align-items:center;gap:4px;transition:all var(--ease)}
+    .fix-with-ai-btn img{width:13px;height:13px}
+    .fix-with-ai-btn:hover{border-color:var(--p);color:var(--p);background:var(--pf)}
+    .copy-error-btn{height:26px;padding:0 7px;border-radius:6px;border:1px solid var(--b);background:var(--surf);color:var(--t3);cursor:pointer;font-size:.74rem;font-weight:600;font-family:inherit;display:flex;align-items:center;gap:3px;transition:all var(--ease)}
+    .copy-error-btn:hover{border-color:var(--b2);color:var(--t)}
+    .copy-error-btn svg{width:12px;height:12px}
+    .expand-btn,.close-output-btn{width:26px;height:26px;border-radius:6px;border:1px solid var(--b);background:var(--surf);color:var(--t3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--ease)}
+    .expand-btn:hover,.close-output-btn:hover{border-color:var(--b2);color:var(--t)}
+    .expand-btn svg,.close-output-btn svg{width:13px;height:13px}
+    #output-content{flex:1;overflow-y:auto;padding:9px 13px;font-family:"JetBrains Mono",monospace;font-size:.77rem;line-height:1.7;color:var(--red);white-space:pre-wrap}
+    #output-content.output-success{color:var(--green)}
+
+    /* MOBILE TABS */
+    #mobile-tab-bar{display:none;border-bottom:1px solid var(--b);background:var(--s2);flex-shrink:0}
+    .mobile-tab{flex:1;height:42px;border:none;background:transparent;color:var(--t3);cursor:pointer;font-size:.71rem;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-bottom:2px solid transparent;transition:all var(--ease);font-family:inherit}
+    .mobile-tab svg{width:17px;height:17px}
+    .mobile-tab:hover{color:var(--t)}
+    .mobile-tab.active{color:var(--p);border-bottom-color:var(--p)}
+
+    /* MODAL */
+    .modal-overlay{position:fixed;inset:0;background:rgba(26,26,46,.55);z-index:300;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+    .modal-overlay.hidden{display:none}
+    .modal{background:var(--surf);border:1px solid var(--b);border-radius:13px;padding:0;max-width:460px;width:100%;overflow:hidden;box-shadow:0 8px 32px rgba(118,0,188,.14)}
+    .modal-header{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--b)}
+    .modal-header h3{font-size:.93rem;font-weight:700}
+    .modal-body{padding:15px;display:flex;flex-direction:column;gap:9px}
+    .modal-hint{font-size:.8rem;color:var(--t3)}
+    .modal-body label{font-size:.78rem;font-weight:600;color:var(--t2)}
+    .modal-body input,.modal-body textarea{width:100%;padding:7px 10px;background:var(--s2);border:1px solid var(--b);border-radius:7px;color:var(--t);font-family:inherit;font-size:.8rem;outline:none;resize:vertical;transition:border-color var(--ease)}
+    .modal-body input:focus,.modal-body textarea:focus{border-color:var(--p)}
+    .modal-status{font-size:.79rem;padding:6px 10px;border-radius:6px}
+    .modal-status.hidden{display:none}
+    .modal-status.success{background:#f0fdf4;color:var(--green)}
+    .modal-status.error{background:#fef2f2;color:var(--red)}
+    .modal-actions{display:flex;justify-content:flex-end;gap:7px}
+
+    /* ALL JS-USED STATES */
+    #terminal-wrapper.hidden{display:none!important}
+    #run-btn.loading{opacity:.7;pointer-events:none}
+    #output-panel.visible.expanded{max-height:390px}
+    .resize-controls{display:flex;align-items:center;gap:4px}
+    .resize-controls.hidden{display:none!important}
+    #terminal-wrapper.terminal-active{border-left-color:rgba(118,0,188,.3)}
+    body.mobile-tab-output #editor-wrapper{display:none!important}
+    body.mobile-tab-output #terminal-wrapper{display:flex!important;width:100%!important}
+
+    /* MOBILE */
+    @media(max-width:900px){
+      #mobile-tab-bar{display:flex}
+      #workspace{position:relative;overflow:hidden;height:calc(100vh - var(--hh) - 42px)}
+      #editor-wrapper{position:absolute;inset:0 0 0 0;border-right:none}
+      #terminal-wrapper{display:none;width:100%;border-left:none;position:absolute;inset:0 0 0 0}
+      #terminal-wrapper.mobile-visible{display:flex}
+      .hm{display:none}
+      .btn-text-desktop{display:none!important}
+      .hc{padding:0 10px;gap:5px}
+      .hr{gap:4px}
+      .demo-dropdown{min-width:0;width:auto;max-width:118px;padding:0 26px 0 30px;text-overflow:ellipsis}
+      .dd-il{left:8px}
+      .dd-ir{right:7px}
+      .save-indicator{padding:0;width:34px;justify-content:center;gap:0}
+      .save-indicator span{display:none}
+    }
+
+    /* Fix-with-AI button */
+    .fix-with-ai-btn {
+      height:26px; padding:0 9px; border-radius:6px; border:1px solid var(--b);
+      background:var(--surf); color:var(--t2); cursor:pointer; font-size:.74rem;
+      font-weight:600; font-family:inherit; display:flex; align-items:center; gap:4px;
+      transition:all var(--ease);
+    }
+    .fix-with-ai-btn:hover { border-color:var(--p); color:var(--p); background:var(--pf); }
+
+
+    /* Wider line-number gutter */
+    .cm-gutters { min-width: 56px !important; }
+    .cm-lineNumbers .cm-gutterElement {
+      min-width: 56px !important;
+      padding: 0 12px 0 8px !important;
+      text-align: right !important;
+    }
+
+    /* Remove editor bottom status bar (clean look) */
+    .editor-footer { display:none; }
+  </style>
+</head>
+<body>
+<header>
+  <div id="progress-bar" class="hidden"><div id="progress-fill"></div></div>
+  <div class="hc">
+    <div class="hl2">
+      <button id="back-btn" class="btn btn-home" onclick="window.location.href='/'">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span class="btn-text btn-text-desktop">Home</span>
+      </button>
+    </div>
+    <div class="hm">
+      <span class="logo"><span class="logo-hl">&lt;</span>GraphiC++<span class="logo-hl">/&gt;</span>&nbsp;<span style="font-weight:400;color:var(--t3);font-size:.84rem">Compiler</span></span>
+    </div>
+    <div class="hr">
+      <button id="save-btn" class="btn btn-home" onclick="saveCode()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+        <span class="btn-text btn-text-desktop">Save</span>
+      </button>
+      <div class="demo-selector">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="dd-il"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+        <select id="demo-select" class="demo-dropdown">
+          <option value="graphics-demo" selected>Graphics Demo</option>
+          <option value="running_car">Car Animation</option>
+          <option value="growing_plant">Blooming Flower</option>
+        </select>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="dd-ir"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="save-indicator" id="save-indicator">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+        <span id="save-text">Not Saved</span>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" title="Toggle Theme">
+        <svg id="theme-icon-dark" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="theme-icon-light" viewBox="0 0 24 24" fill="currentColor" style="display:block"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+      </button>
+      <button id="run-btn" class="btn btn-primary" onclick="runProgram()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <span class="btn-text btn-text-desktop">Compile and Run</span>
+        <span style="display:none" class="btn-text-mobile">Run</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ALL JS-REQUIRED GHOST ELEMENTS (hidden, never visible) -->
+<div id="sidebar-overlay" style="display:none"></div>
+<div id="sidebar" style="display:none">
+  <div id="sidebar-collapse-btn" style="display:none"></div>
+  <div id="refresh-btn" style="display:none"></div>
+  <div id="sidebar-toggle" style="display:none"></div>
+  <div id="mobile-menu-files-btn" style="display:none"></div>
+  <div id="mobile-menu-ai-btn" style="display:none"></div>
+  <div id="mobile-menu-settings-btn" style="display:none"></div>
+  <div id="explorer-activity-btn" style="display:none"></div>
+  <div id="ai-activity-btn" style="display:none"></div>
+  <div id="settings-activity-btn" style="display:none"></div>
+  <div id="settings-header-btn" style="display:none"></div>
+  <div id="ask-ai-btn" style="display:none"></div>
+  <div id="ai-feedback-btn" style="display:none"></div>
+  <div id="new-folder-btn" style="display:none"></div>
+  <div id="new-file-btn" style="display:none"></div>
+  <div id="cloud-promo-view" style="display:none">
+    <div id="auth-section" style="display:none">
+      <div id="google-btn-render"></div>
+      <button id="google-signin-btn" style="display:none"></button>
+    </div>
+    <p id="auth-status-text" style="display:none"></p>
+  </div>
+  <div id="file-explorer-view" style="display:none">
+    <span id="files-count" style="display:none"></span>
+    <div id="explorer-loading-state" class="hidden">
+      <span id="explorer-loading-text"></span>
+    </div>
+    <div id="main-folder-files"></div>
+  </div>
+  <div id="ai-panel-view" style="display:none">
+    <div id="ai-sessions-view" style="display:none">
+      <button id="ai-create-new-session-btn" style="display:none"></button>
+      <div id="ai-session-history-list"></div>
+    </div>
+    <div id="ai-chat-view" style="display:none">
+      <div id="ai-chat-header" style="display:none">
+        <button id="ai-back-to-sessions-btn" style="display:none"></button>
+      </div>
+      <div id="ai-messages"></div>
+      <div id="ai-generating-indicator" style="display:none">
+        <div class="ai-generating-pulse"><span class="ai-generating-dot3"></span></div>
+      </div>
+      <div id="ai-empty-state" style="display:none">
+        <div class="ai-empty-content">
+          <div class="ai-empty-icon"><img src="/static/gemini.svg" alt=""></div>
+          <h3>Ask AI</h3><p></p>
+        </div>
+      </div>
+      <div id="ai-actions" class="hidden">
+        <button id="ai-reject-btn"></button>
+        <button id="ai-apply-btn"></button>
+      </div>
+      <form id="ai-form" style="display:none">
+        <textarea id="ai-input"></textarea>
+        <div id="ai-rate-limit-bar">
+          <div><span id="ai-rate-limit-text"></span></div>
+          <div><div id="ai-rate-limit-fill"></div></div>
+        </div>
+        <button id="ai-send-btn" type="submit"></button>
+      </form>
+      <div id="ai-status-pill" style="display:none"></div>
+    </div>
+  </div>
+  <div id="settings-panel-view" style="display:none">
+    <select id="settings-editor-theme">
+      <option value="vscode-light" selected>VS Code Light</option>
+      <option value="vscode-dark">VS Code Dark</option>
+      <option value="monokai">Monokai</option>
+      <option value="github-dark">GitHub Dark</option>
+      <option value="solarized-dark">Solarized Dark</option>
+      <option value="one-dark">One Dark Pro</option>
+    </select>
+    <button id="settings-font-decrease" style="display:none"></button>
+    <span id="settings-font-size-value" style="display:none">16</span>
+    <input type="range" id="settings-font-range" min="10" max="32" value="16" style="display:none">
+    <button id="settings-font-increase" style="display:none"></button>
+    <label style="display:none"><input type="checkbox" id="settings-word-wrap" checked></label>
+    <label style="display:none"><input type="checkbox" id="settings-line-numbers" checked></label>
+    <label style="display:none"><input type="checkbox" id="settings-autocomplete" checked></label>
+    <label style="display:none"><input type="checkbox" id="settings-bracket-matching" checked></label>
+    <label style="display:none"><input type="checkbox" id="settings-active-line" checked></label>
+    <button id="settings-reset-btn" style="display:none"></button>
+  </div>
+  <div id="user-profile-section" style="display:none">
+    <div id="user-profile-dropdown" style="display:none">
+      <button id="signout-btn"></button>
+    </div>
+    <button id="user-profile-btn" style="display:none">
+      <div id="user-avatar">U</div>
+      <div><div id="user-name">User</div><div id="user-email">user@example.com</div></div>
+    </button>
+  </div>
+</div>
+
+<!-- Mobile Tabs -->
+<div id="mobile-tab-bar" role="tablist">
+  <button id="mobile-tab-editor" class="mobile-tab active" data-tab="editor" role="tab">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+    <span>Code</span>
+  </button>
+  <button id="mobile-tab-output" class="mobile-tab" data-tab="output" role="tab">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4V8h16v10z"/></svg>
+    <span>DOS</span>
+  </button>
+  <button id="mobile-tab-explorer" class="mobile-tab" data-tab="explorer" role="tab" style="display:none"></button>
+</div>
+
+<div id="workspace">
+  <div id="editor-wrapper">
+    <div class="ph">
+      <div class="file-tabs">
+        <button class="file-tab active" id="current-file-tab" data-file="main.cpp">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--p)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+          <span id="current-file-name" class="file-tab-name">main.cpp</span>
+        </button>
+      </div>
+      <div class="pa">
+        <span class="pil">Font</span>
+        <div class="fc2">
+          <button id="decrease-font-btn" class="pab" title="Decrease Font"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H5v-2h14v2z"/></svg></button>
+          <span id="font-size-display">16</span>
+          <button id="increase-font-btn" class="pab" title="Increase Font"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
+        </div>
+        <button id="copy-code-btn" class="pab" style="padding:0 8px">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+          <span>Copy</span>
+        </button>
+        <button id="clear-btn" class="pab" style="padding:0 8px">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          <span>Clear</span>
+        </button>
+        <button id="fullscreen-editor-btn" class="pab" style="padding:0 8px">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+          <span>Fullscreen</span>
+        </button>
+      </div>
+    </div>
+    <div id="editor-loading-overlay"><div class="els"></div><div class="elt">Loading editor...</div></div>
+    <div id="editor-container"><div id="editor" data-clarity-unmask="true"></div></div>
+    <div class="editor-footer"><span id="editor-info">Lines: 0 | Chars: 0</span></div>
+  </div>
+
+  <div id="terminal-wrapper">
+    <div class="ph">
+      <div style="display:flex;align-items:center;gap:5px;font-size:.77rem;font-weight:600;color:var(--t2)">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:13px;height:13px"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4V8h16v10z"/></svg>
+        DOS Output
+      </div>
+      <div class="pa">
+        <button id="fullscreen-terminal-btn" class="pab" style="padding:0 8px">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+          <span>Fullscreen</span>
+        </button>
+        <button id="download-terminal-btn" class="pab hidden" style="padding:0 8px">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          <span>Save Image</span>
+        </button>
+        <div id="terminal-zoom-controls" class="resize-controls hidden">
+          <button id="decrease-terminal-btn" class="pab" style="padding:0 8px">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H5v-2h14v2z"/></svg><span>Zoom Out</span>
+          </button>
+          <button id="increase-terminal-btn" class="pab" style="padding:0 8px">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span>Zoom In</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="keyboard-blocker" id="keyboard-blocker"></div>
+    <div class="loading-overlay" id="loading">
+      <div class="spinner"></div>
+      <div class="loading-text" id="loading-text">Initializing...</div>
+      <div class="loading-progress"><div class="loading-progress-bar" id="loading-progress-bar"></div></div>
+    </div>
+    <div class="tcw">
+      <iframe id="dos-iframe" src="{{ url_for('static', filename='dos-runner.html') }}" title="DOS Terminal" sandbox="allow-scripts allow-same-origin" tabindex="-1"></iframe>
+    </div>
+    <div id="output-panel">
+      <div class="oh">
+        <div class="ot">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          Compilation Errors
+        </div>
+        <div class="oa">
+          <button id="fix-with-ai-btn" class="fix-with-ai-btn">
+            <img src="/static/gemini.svg" alt="" id="fix-ai-gemini-logo">
+            <span id="fix-ai-btn-text">Fix with AI</span>
+          </button>
+          <button id="copy-error-btn" class="copy-error-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+            <span id="copy-btn-text">Copy Errors</span>
+          </button>
+          <button id="expand-output-btn" class="expand-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+          </button>
+          <button id="close-output-btn" class="close-output-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="output-content" data-clarity-unmask="true"></div>
+    </div>
+  </div>
+</div>
+
+<div id="ai-feedback-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ai-feedback-title">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="ai-feedback-title">Feedback</h3>
+      <button id="ai-feedback-close" class="icon-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+    <form id="ai-feedback-form" class="modal-body" autocomplete="off">
+      <p class="modal-hint">Share feedback about the compiler.</p>
+      <label for="ai-feedback-name">Name</label>
+      <input id="ai-feedback-name" name="name" type="text" maxlength="100" placeholder="Your name">
+      <label for="ai-feedback-suggestion">Suggestion</label>
+      <textarea id="ai-feedback-suggestion" name="suggestion" rows="4" maxlength="2000" placeholder="Your feedback..." required></textarea>
+      <div id="ai-feedback-status" class="modal-status hidden" aria-live="polite"></div>
+      <div class="modal-actions">
+        <button id="ai-feedback-cancel" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="ai-feedback-submit" class="btn btn-primary" type="submit">Send</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/static/js/compiler/core.js?v=3.1"></script>
+<script src="/static/js/compiler/storage.js?v=3.1"></script>
+<script src="/static/js/compiler/editor.js?v=3.1"></script>
+<script src="/static/js/compiler/runtime.js?v=3.1"></script>
+<script src="/static/js/compiler/settings.js?v=3.1"></script>
+<script src="/static/js/compiler/ai.js?v=3.1"></script>
+<script src="/static/js/compiler/fix.js?v=3.1"></script>
+<script src="/static/js/compiler/popup.js?v=3.1"></script>
+<script>
+(function(){
+  var modal=document.getElementById('ai-feedback-modal');
+  var close=document.getElementById('ai-feedback-close');
+  var cancel=document.getElementById('ai-feedback-cancel');
+  var form=document.getElementById('ai-feedback-form');
+  var submit=document.getElementById('ai-feedback-submit');
+  var status=document.getElementById('ai-feedback-status');
+  var nameI=document.getElementById('ai-feedback-name');
+  var sug=document.getElementById('ai-feedback-suggestion');
+  if(!modal||!form)return;
+  function setS(m,t){status.textContent=m;status.className='modal-status '+t;}
+  function clrS(){status.textContent='';status.className='modal-status hidden';}
+  function cls(){modal.classList.add('hidden');clrS();}
+  close.addEventListener('click',cls);
+  cancel.addEventListener('click',cls);
+  modal.addEventListener('click',function(e){if(e.target===modal)cls();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.classList.contains('hidden'))cls();});
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();clrS();
+    var s=sug.value.trim();
+    if(!s){setS('Please enter your suggestion.','error');sug.focus();return;}
+    submit.disabled=true;submit.textContent='Sending...';
+    try{
+      var r=await fetch('/api/ai-feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nameI.value.trim(),suggestion:s})});
+      var d=await r.json();
+      if(!r.ok){setS(d.error||'Unable to send.','error');return;}
+      setS('Feedback sent. Thanks!','success');form.reset();setTimeout(cls,1200);
+    }catch(err){setS('Network error.','error');}
+    finally{submit.disabled=false;submit.textContent='Send';}
+  });
+})();
+</script>
+</body>
+</html>
