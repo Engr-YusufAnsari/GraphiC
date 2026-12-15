@@ -5,7 +5,7 @@
 # 💻 GraphiC++ - Browser-Based Classic C Graphics Compiler
 **Built by Engr. Yusuf Ansari**
 
-> **No Configuration. No DOSBox. Just Code.**  
+> **No Configuration. No DOSBox. Just Direct Code Graphics!!.**  
 > *Compile and execute classic Turbo C / BGI graphics.h scripts natively in your web browser.*  
 > Eliminating legacy environment barriers. GraphiC++ provides a zero-install, cloud-hosted runtime wrapper allowing students, developers, and nostalgics to write, execute, and render `initgraph`-based C code instantaneously.
 
